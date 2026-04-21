@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBAC 8th Grade Math Interactive Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        .slide-up {
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .math-text {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background-color: #f1f5f9;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const questionsData = [
+            {
+                id: 1,
+                title: "16 Weeks - Question 1: Circular Fountain",
+                text: "The radius of a circular fountain with area A can be approximated by solving the equation <span class='math-text'>A/3 = r²</span>. The area of the fountain is 84 square feet.<br/><br/><b>Part A:</b> Estimate the value of the radius using perfect squares.<br/><b>Part B:</b> Find the estimate of the radius to the nearest foot.",
+                steps: [
+                    "<b>Step 1:</b> Substitute the given area (<span class='math-text'>A = 84</span>) into the equation: <span class='math-text'>84 / 3 = r²</span>",
+                    "<b>Step 2:</b> Simplify the left side by dividing 84 by 3: <span class='math-text'>28 = r²</span>",
+                    "<b>Step 3 (Part A):</b> To find r, we need the square root of 28 (√28). The perfect squares closest to 28 are 25 (5²) and 36 (6²). So, the radius is located between 5 and 6 on a number line.",
+                    "<b>Step 4 (Part B):</b> We determine which perfect square is closer. 28 is 3 units away from 25, and 8 units away from 36. Since it is closer to 25, √28 is closer to 5."
+                ],
+                answer: "<b>Part A:</b> The radius is between 5 and 6.<br/><b>Part B:</b> To the nearest foot, the estimate of the radius is <b>5 feet</b>."
+            },
+            {
+                id: 2,
+                title: "16 Weeks - Question 2: Rational vs. Irrational",
+                text: "Select whether the number in each situation is rational or irrational:<br/><br/>1) The length of a ribbon is 23.08333... cm<br/>2) The depth of a shark is -115.5 meters<br/>3) A side of a square measures 2√9 inches<br/>4) The circumference of a pie pan is 18.8495559... inches",
+                steps: [
+                    "<b>Step 1:</b> <b>23.08333...</b> is a repeating decimal. All repeating decimals can be written as fractions, making them Rational.",
+                    "<b>Step 2:</b> <b>-115.5</b> is a terminating decimal (it ends). All terminating decimals are Rational.",
+                    "<b>Step 3:</b> <b>2√9</b> contains a perfect square. Simplify it: √9 = 3, so 2 × 3 = 6. Since 6 is an integer, it is Rational.",
+                    "<b>Step 4:</b> <b>18.8495559...</b> represents circumference (which involves π). It is a non-terminating, non-repeating decimal, making it Irrational."
+                ],
+                answer: "<b>Rational:</b> 23.08333..., -115.5, and 2√9<br/><b>Irrational:</b> 18.8495559..."
+            },
+            {
+                id: 3,
+                title: "16 Weeks - Question 3: No Real Solution",
+                text: "Select all of the equations that have <b>no real solution</b>:<br/><br/>☐ 5x - 1 - 2x = 3x - 7<br/>☐ 6x - (x - 2) = 5x - 2<br/>☐ 3(5x + 3) = -15x - 9<br/>☐ 2 - (7x - 1) = 5x - 1<br/>☐ 10x + 4 + x = 4 + 11x - 1",
+                steps: [
+                    "<b>Step 1:</b> Simplify Eq 1: <span class='math-text'>3x - 1 = 3x - 7</span> ➔ Subtract 3x from both sides ➔ <span class='math-text'>-1 = -7</span>. This is a false statement, so it has <b>No Solution</b>.",
+                    "<b>Step 2:</b> Simplify Eq 2: <span class='math-text'>6x - x + 2 = 5x - 2</span> ➔ <span class='math-text'>5x + 2 = 5x - 2</span> ➔ <span class='math-text'>2 = -2</span>. False statement, <b>No Solution</b>.",
+                    "<b>Step 3:</b> Simplify Eq 3: <span class='math-text'>15x + 9 = -15x - 9</span> ➔ Add 15x ➔ <span class='math-text'>30x = -18</span>. This has One Solution.",
+                    "<b>Step 4:</b> Simplify Eq 4: <span class='math-text'>2 - 7x + 1 = 5x - 1</span> ➔ <span class='math-text'>3 - 7x = 5x - 1</span> ➔ <span class='math-text'>12x = 4</span>. This has One Solution.",
+                    "<b>Step 5:</b> Simplify Eq 5: Combine like terms ➔ <span class='math-text'>11x + 4 = 11x + 3</span> ➔ <span class='math-text'>4 = 3</span>. False statement, <b>No Solution</b>."
+                ],
+                answer: "The equations with no solution are:<br/>✔️ 5x - 1 - 2x = 3x - 7<br/>✔️ 6x - (x - 2) = 5x - 2<br/>✔️ 10x + 4 + x = 4 + 11x - 1"
+            },
+            {
+                id: 4,
+                title: "16 Weeks - Question 4: Arturo's Drive",
+                text: "Arturo is driving to a hotel. After 3 hours of driving, he is 135 miles from home. After 5 hours of driving, he is 225 miles from home. Arturo graphs his distance with respect to time as a line.<br/><br/>What is the slope of the line? What does the slope tell us about Arturo's speed?",
+                steps: [
+                    "<b>Step 1:</b> Identify the coordinates from the problem as (Time, Distance). Point 1 = (3, 135) and Point 2 = (5, 225).",
+                    "<b>Step 2:</b> Use the slope formula: <span class='math-text'>m = (y₂ - y₁) / (x₂ - x₁)</span>.",
+                    "<b>Step 3:</b> Substitute the points: <span class='math-text'>m = (225 - 135) / (5 - 3)</span>",
+                    "<b>Step 4:</b> Simplify the fraction: <span class='math-text'>m = 90 / 2 = 45</span>.",
+                    "<b>Step 5:</b> Interpret the slope. Because it represents Distance (miles) divided by Time (hours), it represents speed in miles per hour."
+                ],
+                answer: "<b>Slope = 45</b>.<br/>The slope tells us that Arturo is driving at a constant speed of <b>45 miles per hour</b>."
+            },
+            {
+                id: 5,
+                title: "15 Weeks - Question 1: Amy's Babysitting",
+                text: "Amy charges an hourly fee for babysitting. The table shows her charges:<br/>• 2 hours ➔ $12<br/>• 3 hours ➔ $18<br/>• 4 hours ➔ $24<br/>• 5 hours ➔ $30<br/><br/><b>Part B:</b> What is the constant rate of change? What does it mean?",
+                steps: [
+                    "<b>Step 1:</b> Pick any two consecutive points from the table to find the rate of change. Let's use (2, 12) and (3, 18).",
+                    "<b>Step 2:</b> Calculate the change in Cost (y) divided by the change in Hours (x): <span class='math-text'>(18 - 12) / (3 - 2)</span>.",
+                    "<b>Step 3:</b> Simplify the math: <span class='math-text'>6 / 1 = 6</span>.",
+                    "<b>Step 4:</b> Interpret the result based on the units of the table: Dollars per Hour."
+                ],
+                answer: "The constant rate of change is <b>6</b>. This means Amy charges <b>$6 per hour</b> of babysitting."
+            },
+            {
+                id: 6,
+                title: "15 Weeks - Question 2: Linear vs Nonlinear",
+                text: "Write y-values for the empty cells to make a linear function and a nonlinear function.<br/><br/><b>Linear Function:</b> (0, 2), (1, 3), (2, ?), (3, ?)<br/><b>Nonlinear Function:</b> (1, 6), (2, 7), (3, ?), (4, ?)",
+                steps: [
+                    "<b>Step 1:</b> For the <b>Linear Function</b>, the rate of change must be perfectly constant. From x=0 to x=1, y increases from 2 to 3 (+1).",
+                    "<b>Step 2:</b> Continue adding 1 for the Linear table: for x=2, y becomes 4. For x=3, y becomes 5.",
+                    "<b>Step 3:</b> For the <b>Nonlinear Function</b>, the rate of change must NOT be constant. From x=1 to x=2, y increases from 6 to 7 (+1).",
+                    "<b>Step 4:</b> Pick any numbers that don't increase by exactly 1 for the next steps to break the linear pattern, such as 9 and 12."
+                ],
+                answer: "<b>Linear y-values:</b> 4, 5 (maintains a constant +1 rate).<br/><b>Nonlinear y-values:</b> 9, 12 (or any values that do not maintain the +1 rate)."
+            },
+            {
+                id: 7,
+                title: "15 Weeks - Question 3: Buying Turkey",
+                text: "The total cost is a direct variation of the number of pounds of turkey purchased.<br/>Weight (x): 2 lb, 8 lb, 12 lb.<br/>Cost (y): $15, $60, $90.<br/><br/>Find the constant of proportionality and write an equation in <span class='math-text'>y = mx</span> form.",
+                steps: [
+                    "<b>Step 1:</b> The constant of proportionality (m) in a direct variation is found by dividing y by x (<span class='math-text'>m = y/x</span>).",
+                    "<b>Step 2:</b> Calculate m for the first pair: <span class='math-text'>m = 15 / 2 = 7.5</span>.",
+                    "<b>Step 3:</b> Verify with the other pairs: <span class='math-text'>60 / 8 = 7.5</span>, and <span class='math-text'>90 / 12 = 7.5</span>. The constant is confirmed.",
+                    "<b>Step 4:</b> Substitute the constant m (7.5) into the standard equation <span class='math-text'>y = mx</span>."
+                ],
+                answer: "Constant of proportionality: <b>7.5</b><br/>Equation: <b>y = 7.5x</b>"
+            },
+            {
+                id: 8,
+                title: "15 Weeks - Question 4: Community Service",
+                text: "Members must complete 100 hours of service. Calculate the hours completed by each person so they can be plotted on a number line:<br/>• Kurt: 41.5%<br/>• Elias: √1681<br/>• Janina: 21/50<br/>• Tasha: 3/7",
+                steps: [
+                    "<b>Step 1:</b> Kurt has 41.5% of 100 hours. Convert percentage to decimal and multiply: <span class='math-text'>0.415 × 100 = 41.5 hours</span>.",
+                    "<b>Step 2:</b> Elias has √1681 hours. Since 40×40=1600, √1681 is slightly higher. It is exactly 41 hours (<span class='math-text'>41 × 41 = 1681</span>).",
+                    "<b>Step 3:</b> Janina has 21/50 of her hours. Multiply to scale to 100: <span class='math-text'>21/50 = 42/100 = 42 hours</span>.",
+                    "<b>Step 4:</b> Tasha has 3/7 of her hours. <span class='math-text'>3/7 × 100 ≈ 42.85 hours</span>.",
+                    "<b>Step 5:</b> Order them from least to greatest for the number line: Elias (41), Kurt (41.5), Janina (42), Tasha (~42.85)."
+                ],
+                answer: "<b>Hours Completed:</b><br/>Elias: 41<br/>Kurt: 41.5<br/>Janina: 42<br/>Tasha: ~42.85"
+            },
+            {
+                id: 9,
+                title: "15 Weeks - Question 5: Filling a Pool",
+                text: "Ariel is filling a swimming pool. Three gallons of water flow into the pool every minute.<br/><br/><b>Part A:</b> Complete a table for 1, 2, 3, 4, 5 minutes.<br/><b>Part B:</b> How many gallons of water are in the pool 11 minutes after Ariel starts filling it?",
+                steps: [
+                    "<b>Step 1:</b> Identify the rate: 3 gallons per minute.",
+                    "<b>Step 2 (Part A):</b> Multiply the minutes by 3 to get gallons. <br/>1 min ➔ 3 gal<br/>2 mins ➔ 6 gal<br/>3 mins ➔ 9 gal<br/>4 mins ➔ 12 gal<br/>5 mins ➔ 15 gal",
+                    "<b>Step 3 (Part B):</b> To find the amount at 11 minutes, apply the same logic. Multiply 11 minutes by the 3 gallons/minute rate.",
+                    "<b>Step 4:</b> Calculate: <span class='math-text'>11 × 3 = 33</span>."
+                ],
+                answer: "<b>Part A Table Values:</b> 3, 6, 9, 12, 15.<br/><b>Part B:</b> At 11 minutes, there are <b>33 gallons</b> of water in the pool."
+            }
+        ];
+
+        // SVGs
+        const CheckIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        );
+        const EyeIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        );
+        const ArrowRightIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        );
+        const BookIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+        );
+        const RestartIcon = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        );
+
+        function App() {
+            const [hasStarted, setHasStarted] = useState(false);
+            const [currentQIndex, setCurrentQIndex] = useState(0);
+            const [stepsRevealed, setStepsRevealed] = useState(0);
+            const [isFinished, setIsFinished] = useState(false);
+
+            const question = questionsData[currentQIndex];
+            const isLastQuestion = currentQIndex === questionsData.length - 1;
+            const allStepsRevealed = hasStarted && !isFinished && stepsRevealed === question.steps.length;
+
+            const handleNextStep = () => {
+                if (stepsRevealed < question.steps.length) {
+                    setStepsRevealed(stepsRevealed + 1);
+                }
+            };
+
+            const handleNextQuestion = () => {
+                if (isLastQuestion) {
+                    setIsFinished(true);
+                } else {
+                    setCurrentQIndex(currentQIndex + 1);
+                    setStepsRevealed(0);
+                }
+            };
+
+            const handleRestart = () => {
+                setHasStarted(false);
+                setIsFinished(false);
+                setCurrentQIndex(0);
+                setStepsRevealed(0);
+            };
+
+            if (!hasStarted) {
+                return (
+                    <div className="flex items-center justify-center min-h-screen p-4">
+                        <div className="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full text-center fade-in">
+                            <div className="mx-auto bg-indigo-100 text-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                                <BookIcon />
+                            </div>
+                            <h1 className="text-3xl font-bold text-slate-800 mb-4">SBAC Math Prep Guide</h1>
+                            <p className="text-slate-600 mb-8 leading-relaxed">
+                                Welcome to the interactive 8th Grade Math guide! We will go through each question from the worksheet one by one. You'll be able to reveal the solution step-by-step to understand the process before seeing the final answer.
+                            </p>
+                            <button 
+                                onClick={() => setHasStarted(true)}
+                                className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-full transition-colors flex items-center justify-center w-full gap-2 text-lg shadow-md hover:shadow-lg"
+                            >
+                                Start Learning <ArrowRightIcon />
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (isFinished) {
+                return (
+                    <div className="flex items-center justify-center min-h-screen p-4">
+                        <div className="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full text-center slide-up">
+                            <div className="mx-auto bg-green-100 text-green-600 w-20 h-20 rounded-full flex items-center justify-center mb-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <h2 className="text-3xl font-bold text-slate-800 mb-4">Great Job!</h2>
+                            <p className="text-slate-600 mb-8 text-lg">You've successfully reviewed all the SBAC prep questions.</p>
+                            <button 
+                                onClick={handleRestart}
+                                className="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-8 rounded-full transition-colors flex items-center justify-center w-full gap-2 shadow-md"
+                            >
+                                <RestartIcon /> Start Over
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="max-w-3xl mx-auto p-4 py-8 min-h-screen flex flex-col">
+                    {/* Header Progress */}
+                    <div className="mb-6 fade-in">
+                        <div className="flex justify-between items-center mb-2 text-sm font-semibold text-slate-500 uppercase tracking-wider">
+                            <span>Progress</span>
+                            <span>{currentQIndex + 1} / {questionsData.length}</span>
+                        </div>
+                        <div className="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div 
+                                className="bg-indigo-600 h-2.5 rounded-full transition-all duration-500 ease-out" 
+                                style={{ width: `${((currentQIndex) / questionsData.length) * 100}%` }}
+                            ></div>
+                        </div>
+                    </div>
+
+                    {/* Question Card */}
+                    <div className="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-100 mb-6 fade-in flex-grow">
+                        <div className="bg-slate-800 text-white px-6 py-4">
+                            <h2 className="text-xl font-semibold">{question.title}</h2>
+                        </div>
+                        
+                        <div className="p-6">
+                            {/* Question Text */}
+                            <div className="text-lg text-slate-700 leading-relaxed mb-8 bg-slate-50 p-5 rounded-xl border border-slate-200" dangerouslySetInnerHTML={{ __html: question.text }}></div>
+
+                            {/* Steps Section */}
+                            <div className="space-y-4 mb-8">
+                                {question.steps.map((step, index) => (
+                                    <div 
+                                        key={index}
+                                        className={`p-4 rounded-xl border-l-4 ${index < stepsRevealed ? 'slide-up border-indigo-500 bg-indigo-50' : 'hidden'}`}
+                                        dangerouslySetInnerHTML={{ __html: step }}
+                                    ></div>
+                                ))}
+                            </div>
+
+                            {/* Final Answer Box */}
+                            {allStepsRevealed && (
+                                <div className="slide-up bg-green-50 border border-green-200 p-6 rounded-xl mb-8 relative overflow-hidden">
+                                    <div className="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+                                    <h3 className="font-bold text-green-800 mb-2 flex items-center gap-2">
+                                        <CheckIcon /> Final Answer
+                                    </h3>
+                                    <div className="text-green-900 text-lg" dangerouslySetInnerHTML={{ __html: question.answer }}></div>
+                                </div>
+                            )}
+
+                            {/* Action Buttons */}
+                            <div className="pt-4 border-t border-slate-100 flex justify-end">
+                                {!allStepsRevealed ? (
+                                    <button 
+                                        onClick={handleNextStep}
+                                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center gap-2 shadow-sm"
+                                    >
+                                        <EyeIcon /> Show Next Step
+                                    </button>
+                                ) : (
+                                    <button 
+                                        onClick={handleNextQuestion}
+                                        className="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center gap-2 shadow-sm animate-pulse"
+                                    >
+                                        {isLastQuestion ? 'Finish Guide' : 'Next Question'} <ArrowRightIcon />
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
